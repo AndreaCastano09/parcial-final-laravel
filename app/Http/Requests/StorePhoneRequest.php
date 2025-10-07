@@ -3,7 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-
+use Illuminate\Validation\Rule;
 class StorePhoneRequest extends FormRequest
 {
     /**
@@ -27,6 +27,8 @@ class StorePhoneRequest extends FormRequest
             'phone_price' => 'required|numeric|min:0',
             'phone_display_size' => 'required|integer|min:1',
             'phone_is_smartphone' => 'required|boolean',
+            'barcode' => 'required|string|max:20|unique:phones,barcode',
+            'category_id' => 'required|exists:categories,id_category',
         ];
     }
 }

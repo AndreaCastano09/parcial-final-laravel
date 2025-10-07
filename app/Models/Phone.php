@@ -17,5 +17,13 @@ class Phone extends Model
         'phone_price',
         'phone_display_size',
         'phone_is_smartphone',
+        'category_id',
+        'barcode'
     ];
+
+    // Relación inversa N:1 con Category
+    public function category()
+    {
+        return $this->belongsTo(Category::class, 'category_id', 'id_category');
+    }
 }

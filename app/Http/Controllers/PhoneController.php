@@ -35,7 +35,7 @@ class PhoneController extends Controller
      */
     public function show(Phone $phone)
     {
-        return $phone;
+        return $phone->load('category');
     }
 
     /**
@@ -57,6 +57,6 @@ class PhoneController extends Controller
     public function destroy(Phone $phone)
     {
         $phone->delete();
-        return response()->json(['message' => 'Deleted successfully']);
+        return response()->json(['message' => 'Teléfono eliminado correctamente']);
     }
 }

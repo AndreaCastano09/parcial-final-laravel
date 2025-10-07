@@ -28,6 +28,8 @@ class UpdatePhoneRequest extends FormRequest
             'phone_price' => 'nullable|numeric|min:0',
             'phone_display_size' => 'nullable|integer|min:1',
             'phone_is_smartphone' => 'nullable|boolean',
+            'barcode' => 'sometimes|string|max:20|unique:phones,barcode,' . $this->phone->id_phone . ',id_phone',
+            'category_id' => 'sometimes|exists:categories,id_category',
         ];
     }
 }
